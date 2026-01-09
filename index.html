@@ -89,8 +89,8 @@
         
         // Tile/Map system
         const map = {
-            currentTile: 10,
-            totalTiles: 25
+            currentTile: 11,
+            totalTiles: 26
         };
         
         // Time system
@@ -110,89 +110,92 @@
         
         // Define houses for each tile
         const tiles = {
-            0: [ // Park with trees
+            0: [ // Ice skating rink
+                { x: 200, y: 220, width: 400, height: 180, type: 'rink' }
+            ],
+            1: [ // Park with trees
                 { x: 150, y: 250, width: 120, height: 120, type: 'tree' },
                 { x: 500, y: 250, width: 120, height: 120, type: 'tree' }
             ],
-            1: [ // Small white house
+            2: [ // Small white house
                 { x: 300, y: 240, width: 180, height: 160, type: 'house', color: '#FFFFFF' }
             ],
-            2: [ // Two tiny houses
+            3: [ // Two tiny houses
                 { x: 120, y: 250, width: 140, height: 140, type: 'house', color: '#DAA520' },
                 { x: 540, y: 250, width: 140, height: 140, type: 'house', color: '#CD853F' }
             ],
-            3: [ // Large gray house
+            4: [ // Large gray house
                 { x: 250, y: 180, width: 280, height: 220, type: 'house', color: '#808080' }
             ],
-            4: [ // Tree
+            5: [ // Tree
                 { x: 350, y: 250, width: 140, height: 140, type: 'tree' }
             ],
-            5: [ // Medium brown house
+            6: [ // Medium brown house
                 { x: 200, y: 210, width: 220, height: 190, type: 'house', color: '#8B4513' }
             ],
-            6: [ // Black house - mysterious
+            7: [ // Black house - mysterious
                 { x: 280, y: 200, width: 240, height: 200, type: 'house', color: '#1a1a1a' }
             ],
-            7: [ // Two small houses
+            8: [ // Two small houses
                 { x: 100, y: 240, width: 160, height: 160, type: 'house', color: '#BC8F8F' },
                 { x: 520, y: 230, width: 170, height: 170, type: 'house', color: '#DEB887' }
             ],
-            8: [ // Dark green house
+            9: [ // Dark green house
                 { x: 270, y: 190, width: 260, height: 210, type: 'house', color: '#2F4F2F' }
             ],
-            9: [ // Trees
+            10: [ // Trees
                 { x: 200, y: 250, width: 130, height: 130, type: 'tree' },
                 { x: 470, y: 250, width: 130, height: 130, type: 'tree' }
             ],
-            10: [ // Starting tile - classic house
+            11: [ // Starting tile - classic house
                 { x: 150, y: 200, width: 200, height: 200, type: 'house', color: '#D2691E' }
             ],
-            11: [ // Tall narrow house
+            12: [ // Tall narrow house
                 { x: 320, y: 160, width: 180, height: 240, type: 'house', color: '#B8860B' }
             ],
-            12: [ // Wide short house
+            13: [ // Wide short house
                 { x: 200, y: 230, width: 300, height: 170, type: 'house', color: '#CD5C5C' }
             ],
-            13: [ // Three tiny houses
+            14: [ // Three tiny houses
                 { x: 80, y: 260, width: 120, height: 130, type: 'house', color: '#F4A460' },
                 { x: 340, y: 250, width: 130, height: 140, type: 'house', color: '#D2B48C' },
                 { x: 600, y: 255, width: 125, height: 135, type: 'house', color: '#FFDEAD' }
             ],
-            14: [ // Large mansion
+            15: [ // Large mansion
                 { x: 180, y: 170, width: 320, height: 230, type: 'house', color: '#F5F5DC' }
             ],
-            15: [ // Tree park
+            16: [ // Tree park
                 { x: 120, y: 250, width: 140, height: 140, type: 'tree' },
                 { x: 360, y: 240, width: 150, height: 150, type: 'tree' },
                 { x: 600, y: 255, width: 135, height: 135, type: 'tree' }
             ],
-            16: [ // Modern house
+            17: [ // Modern house
                 { x: 250, y: 200, width: 240, height: 200, type: 'house', color: '#A9A9A9' }
             ],
-            17: [ // Two medium houses
+            18: [ // Two medium houses
                 { x: 130, y: 220, width: 180, height: 180, type: 'house', color: '#8B7355' },
                 { x: 490, y: 210, width: 190, height: 190, type: 'house', color: '#CD853F' }
             ],
-            18: [ // Small cottage
+            19: [ // Small cottage
                 { x: 300, y: 250, width: 160, height: 150, type: 'house', color: '#F0E68C' }
             ],
-            19: [ // Large dark house
+            20: [ // Large dark house
                 { x: 220, y: 180, width: 280, height: 220, type: 'house', color: '#556B2F' }
             ],
-            20: [ // Tree
+            21: [ // Tree
                 { x: 350, y: 250, width: 140, height: 140, type: 'tree' }
             ],
-            21: [ // Two-story house
+            22: [ // Two-story house
                 { x: 240, y: 170, width: 260, height: 230, type: 'house', color: '#FAEBD7' }
             ],
-            22: [ // Two houses
+            23: [ // Two houses
                 { x: 110, y: 230, width: 170, height: 170, type: 'house', color: '#FFE4B5' },
                 { x: 510, y: 240, width: 160, height: 160, type: 'house', color: '#FFDAB9' }
             ],
-            23: [ // Unique purple-ish house
+            24: [ // Unique purple-ish house
                 { x: 270, y: 200, width: 240, height: 200, type: 'house', color: '#9B7653' }
             ],
-            24: [ // Final park with trees
+            25: [ // Final park with trees
                 { x: 180, y: 250, width: 140, height: 140, type: 'tree' },
                 { x: 420, y: 245, width: 145, height: 145, type: 'tree' }
             ]
@@ -214,6 +217,81 @@
             ctx.fill();
             ctx.beginPath();
             ctx.arc(x + width/2 + 30, y + 50, 40, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        // Draw ice skating rink
+        function drawRink(rink) {
+            const x = rink.x;
+            const y = rink.y;
+            const width = rink.width;
+            const height = rink.height;
+            
+            // Rink border/fence
+            ctx.strokeStyle = '#8B4513';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(x - 5, y - 5, width + 10, height + 10);
+            
+            // Ice surface - light blue with shine effect
+            const iceGradient = ctx.createLinearGradient(x, y, x, y + height);
+            iceGradient.addColorStop(0, '#E0F4FF');
+            iceGradient.addColorStop(0.5, '#B8E6FF');
+            iceGradient.addColorStop(1, '#D5F0FF');
+            ctx.fillStyle = iceGradient;
+            ctx.fillRect(x, y, width, height);
+            
+            // Ice skating marks/scratches
+            ctx.strokeStyle = 'rgba(150, 200, 220, 0.4)';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 15; i++) {
+                const startX = x + Math.random() * width;
+                const startY = y + Math.random() * height;
+                const endX = startX + (Math.random() - 0.5) * 60;
+                const endY = startY + (Math.random() - 0.5) * 40;
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+            }
+            
+            // Center circle
+            ctx.strokeStyle = '#4169E1';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(x + width/2, y + height/2, 40, 0, Math.PI * 2);
+            ctx.stroke();
+            
+            // Center dot
+            ctx.fillStyle = '#4169E1';
+            ctx.beginPath();
+            ctx.arc(x + width/2, y + height/2, 5, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Hockey goals on each end
+            ctx.strokeStyle = '#FF0000';
+            ctx.lineWidth = 4;
+            // Left goal
+            ctx.strokeRect(x + 20, y + height/2 - 25, 15, 50);
+            // Right goal
+            ctx.strokeRect(x + width - 35, y + height/2 - 25, 15, 50);
+            
+            // Snow piles around the rink
+            ctx.fillStyle = '#FFFFFF';
+            // Top left
+            ctx.beginPath();
+            ctx.ellipse(x - 30, y - 20, 40, 15, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Top right
+            ctx.beginPath();
+            ctx.ellipse(x + width + 30, y - 20, 40, 15, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Bottom left
+            ctx.beginPath();
+            ctx.ellipse(x - 30, y + height + 20, 40, 15, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Bottom right
+            ctx.beginPath();
+            ctx.ellipse(x + width + 30, y + height + 20, 40, 15, 0, 0, Math.PI * 2);
             ctx.fill();
         }
         
@@ -459,6 +537,8 @@
                         drawHouse(obj);
                     } else if (obj.type === 'tree') {
                         drawTree(obj.x, obj.y, obj.width, obj.height);
+                    } else if (obj.type === 'rink') {
+                        drawRink(obj);
                     }
                 });
             }
