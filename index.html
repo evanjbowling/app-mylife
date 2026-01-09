@@ -86,6 +86,12 @@
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
         
+        // Tile/Map system
+        const map = {
+            currentTile: 1,
+            totalTiles: 5
+        };
+        
         // Player object
         const player = {
             x: 400,
@@ -95,63 +101,107 @@
             speed: 5
         };
         
-        // House object
-        const house = {
-            x: 150,
-            y: 200,
-            width: 200,
-            height: 200
+        // Define houses for each tile
+        const tiles = {
+            0: [ // Leftmost tile - park/empty lot
+                { x: 500, y: 250, width: 150, height: 150, type: 'tree' }
+            ],
+            1: [ // Starting tile
+                { x: 150, y: 200, width: 200, height: 200, type: 'house', color: '#D2691E' }
+            ],
+            2: [ // Second tile - two small houses
+                { x: 100, y: 220, width: 150, height: 150, type: 'house', color: '#CD853F' },
+                { x: 500, y: 220, width: 150, height: 150, type: 'house', color: '#8B7355' }
+            ],
+            3: [ // Third tile - one large house
+                { x: 250, y: 180, width: 250, height: 220, type: 'house', color: '#A0522D' }
+            ],
+            4: [ // Rightmost tile - park with trees
+                { x: 200, y: 250, width: 150, height: 150, type: 'tree' },
+                { x: 450, y: 250, width: 150, height: 150, type: 'tree' }
+            ]
         };
         
-        // Draw the house
-        function drawHouse() {
+        // Draw a tree
+        function drawTree(x, y, width, height) {
+            // Trunk
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(x + width/2 - 15, y + height - 40, 30, 40);
+            
+            // Foliage (three circles)
+            ctx.fillStyle = '#228B22';
+            ctx.beginPath();
+            ctx.arc(x + width/2, y + 30, 50, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(x + width/2 - 30, y + 50, 40, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(x + width/2 + 30, y + 50, 40, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        // Draw a house
+        function drawHouse(house) {
+            const x = house.x;
+            const y = house.y;
+            const width = house.width;
+            const height = house.height;
+            
             // Main house body - extends down to bottom of door
-            ctx.fillStyle = '#D2691E';
-            ctx.fillRect(house.x, house.y + 80, house.width, 180);
+            ctx.fillStyle = house.color || '#D2691E';
+            ctx.fillRect(x, y + 80, width, height - 80);
             
             // Roof
             ctx.fillStyle = '#8B4513';
             ctx.beginPath();
-            ctx.moveTo(house.x - 20, house.y + 80);
-            ctx.lineTo(house.x + house.width / 2, house.y);
-            ctx.lineTo(house.x + house.width + 20, house.y + 80);
+            ctx.moveTo(x - 20, y + 80);
+            ctx.lineTo(x + width / 2, y);
+            ctx.lineTo(x + width + 20, y + 80);
             ctx.closePath();
             ctx.fill();
             
             // Door
             ctx.fillStyle = '#654321';
-            ctx.fillRect(house.x + 75, house.y + 200, 50, 60);
+            const doorWidth = width * 0.25;
+            const doorHeight = height * 0.3;
+            const doorX = x + width * 0.375;
+            const doorY = y + height - doorHeight;
+            ctx.fillRect(doorX, doorY, doorWidth, doorHeight);
             
             // Door knob
             ctx.fillStyle = '#FFD700';
             ctx.beginPath();
-            ctx.arc(house.x + 110, house.y + 230, 4, 0, Math.PI * 2);
+            ctx.arc(doorX + doorWidth * 0.7, doorY + doorHeight * 0.5, 4, 0, Math.PI * 2);
             ctx.fill();
             
-            // Windows
+            // Windows (scale with house size)
+            const windowSize = width * 0.2;
+            const windowY = y + height * 0.4;
+            
             ctx.fillStyle = '#87CEEB';
-            ctx.fillRect(house.x + 30, house.y + 120, 40, 40);
-            ctx.fillRect(house.x + 130, house.y + 120, 40, 40);
+            ctx.fillRect(x + width * 0.15, windowY, windowSize, windowSize);
+            ctx.fillRect(x + width * 0.65, windowY, windowSize, windowSize);
             
             // Window frames
             ctx.strokeStyle = '#333';
             ctx.lineWidth = 2;
-            ctx.strokeRect(house.x + 30, house.y + 120, 40, 40);
-            ctx.strokeRect(house.x + 130, house.y + 120, 40, 40);
+            ctx.strokeRect(x + width * 0.15, windowY, windowSize, windowSize);
+            ctx.strokeRect(x + width * 0.65, windowY, windowSize, windowSize);
             
             // Window crosses
             ctx.beginPath();
-            ctx.moveTo(house.x + 50, house.y + 120);
-            ctx.lineTo(house.x + 50, house.y + 160);
-            ctx.moveTo(house.x + 30, house.y + 140);
-            ctx.lineTo(house.x + 70, house.y + 140);
+            ctx.moveTo(x + width * 0.25, windowY);
+            ctx.lineTo(x + width * 0.25, windowY + windowSize);
+            ctx.moveTo(x + width * 0.15, windowY + windowSize/2);
+            ctx.lineTo(x + width * 0.35, windowY + windowSize/2);
             ctx.stroke();
             
             ctx.beginPath();
-            ctx.moveTo(house.x + 150, house.y + 120);
-            ctx.lineTo(house.x + 150, house.y + 160);
-            ctx.moveTo(house.x + 130, house.y + 140);
-            ctx.lineTo(house.x + 170, house.y + 140);
+            ctx.moveTo(x + width * 0.75, windowY);
+            ctx.lineTo(x + width * 0.75, windowY + windowSize);
+            ctx.moveTo(x + width * 0.65, windowY + windowSize/2);
+            ctx.lineTo(x + width * 0.85, windowY + windowSize/2);
             ctx.stroke();
         }
         
@@ -215,10 +265,30 @@
             ctx.fillStyle = '#90EE90';
             ctx.fillRect(0, canvas.height * 0.6, canvas.width, canvas.height * 0.4);
             
-            // Draw game elements
+            // Draw ground details
             drawGround();
-            drawHouse();
+            
+            // Draw all objects in current tile
+            const currentTileObjects = tiles[map.currentTile];
+            if (currentTileObjects) {
+                currentTileObjects.forEach(obj => {
+                    if (obj.type === 'house') {
+                        drawHouse(obj);
+                    } else if (obj.type === 'tree') {
+                        drawTree(obj.x, obj.y, obj.width, obj.height);
+                    }
+                });
+            }
+            
+            // Draw player
             drawPlayer();
+            
+            // Draw tile indicator
+            ctx.fillStyle = 'rgba(0,0,0,0.7)';
+            ctx.fillRect(10, 10, 150, 30);
+            ctx.fillStyle = 'white';
+            ctx.font = '16px Arial';
+            ctx.fillText(`Tile ${map.currentTile + 1} of ${map.totalTiles}`, 20, 30);
         }
         
         // Move player function
@@ -227,10 +297,30 @@
             
             switch(direction) {
                 case 'left':
-                    player.x = Math.max(15, player.x - player.speed * 3);
+                    player.x -= player.speed * 3;
+                    // Check if player moved off the left edge
+                    if (player.x < 15) {
+                        if (map.currentTile > 0) {
+                            // Transition to previous tile
+                            map.currentTile--;
+                            player.x = canvas.width - 30; // Place on right side
+                        } else {
+                            player.x = 15; // Stop at edge
+                        }
+                    }
                     break;
                 case 'right':
-                    player.x = Math.min(canvas.width - 15, player.x + player.speed * 3);
+                    player.x += player.speed * 3;
+                    // Check if player moved off the right edge
+                    if (player.x > canvas.width - 15) {
+                        if (map.currentTile < map.totalTiles - 1) {
+                            // Transition to next tile
+                            map.currentTile++;
+                            player.x = 30; // Place on left side
+                        } else {
+                            player.x = canvas.width - 15; // Stop at edge
+                        }
+                    }
                     break;
                 case 'up':
                     player.y = Math.max(skyLimit, player.y - player.speed * 3);
