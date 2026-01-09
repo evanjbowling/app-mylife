@@ -17,13 +17,12 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(to bottom, #87CEEB 0%, #98D8C8 100%);
+            background: #87CEEB;
             font-family: Arial, sans-serif;
         }
         
         #gameCanvas {
             border: 4px solid #333;
-            background: #90EE90;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
         }
         
@@ -101,7 +100,7 @@
             x: 150,
             y: 200,
             width: 200,
-            height: 180
+            height: 200
         };
         
         // Draw the house
@@ -121,12 +120,12 @@
             
             // Door
             ctx.fillStyle = '#654321';
-            ctx.fillRect(house.x + 75, house.y + 180, 50, 80);
+            ctx.fillRect(house.x + 75, house.y + 200, 50, 60);
             
             // Door knob
             ctx.fillStyle = '#FFD700';
             ctx.beginPath();
-            ctx.arc(house.x + 110, house.y + 220, 4, 0, Math.PI * 2);
+            ctx.arc(house.x + 110, house.y + 230, 4, 0, Math.PI * 2);
             ctx.fill();
             
             // Windows
@@ -208,9 +207,13 @@
         
         // Main draw function
         function draw() {
-            // Clear canvas
+            // Draw sky
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(0, 0, canvas.width, canvas.height * 0.6);
+            
+            // Draw grass
             ctx.fillStyle = '#90EE90';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillRect(0, canvas.height * 0.6, canvas.width, canvas.height * 0.4);
             
             // Draw game elements
             drawGround();
@@ -220,6 +223,8 @@
         
         // Move player function
         function movePlayer(direction) {
+            const skyLimit = canvas.height * 0.6 + 50; // Keep player out of sky
+            
             switch(direction) {
                 case 'left':
                     player.x = Math.max(15, player.x - player.speed * 3);
@@ -228,7 +233,7 @@
                     player.x = Math.min(canvas.width - 15, player.x + player.speed * 3);
                     break;
                 case 'up':
-                    player.y = Math.max(50, player.y - player.speed * 3);
+                    player.y = Math.max(skyLimit, player.y - player.speed * 3);
                     break;
                 case 'down':
                     player.y = Math.min(canvas.height - 25, player.y + player.speed * 3);
