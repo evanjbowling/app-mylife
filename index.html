@@ -88,8 +88,8 @@
         
         // Tile/Map system
         const map = {
-            currentTile: 1,
-            totalTiles: 5
+            currentTile: 10,
+            totalTiles: 25
         };
         
         // Player object
@@ -103,22 +103,91 @@
         
         // Define houses for each tile
         const tiles = {
-            0: [ // Leftmost tile - park/empty lot
-                { x: 500, y: 250, width: 150, height: 150, type: 'tree' }
+            0: [ // Park with trees
+                { x: 150, y: 250, width: 120, height: 120, type: 'tree' },
+                { x: 500, y: 250, width: 120, height: 120, type: 'tree' }
             ],
-            1: [ // Starting tile
+            1: [ // Small white house
+                { x: 300, y: 240, width: 180, height: 160, type: 'house', color: '#FFFFFF' }
+            ],
+            2: [ // Two tiny houses
+                { x: 120, y: 250, width: 140, height: 140, type: 'house', color: '#DAA520' },
+                { x: 540, y: 250, width: 140, height: 140, type: 'house', color: '#CD853F' }
+            ],
+            3: [ // Large gray house
+                { x: 250, y: 180, width: 280, height: 220, type: 'house', color: '#808080' }
+            ],
+            4: [ // Tree
+                { x: 350, y: 250, width: 140, height: 140, type: 'tree' }
+            ],
+            5: [ // Medium brown house
+                { x: 200, y: 210, width: 220, height: 190, type: 'house', color: '#8B4513' }
+            ],
+            6: [ // Black house - mysterious
+                { x: 280, y: 200, width: 240, height: 200, type: 'house', color: '#1a1a1a' }
+            ],
+            7: [ // Two small houses
+                { x: 100, y: 240, width: 160, height: 160, type: 'house', color: '#BC8F8F' },
+                { x: 520, y: 230, width: 170, height: 170, type: 'house', color: '#DEB887' }
+            ],
+            8: [ // Dark green house
+                { x: 270, y: 190, width: 260, height: 210, type: 'house', color: '#2F4F2F' }
+            ],
+            9: [ // Trees
+                { x: 200, y: 250, width: 130, height: 130, type: 'tree' },
+                { x: 470, y: 250, width: 130, height: 130, type: 'tree' }
+            ],
+            10: [ // Starting tile - classic house
                 { x: 150, y: 200, width: 200, height: 200, type: 'house', color: '#D2691E' }
             ],
-            2: [ // Second tile - two small houses
-                { x: 100, y: 220, width: 150, height: 150, type: 'house', color: '#CD853F' },
-                { x: 500, y: 220, width: 150, height: 150, type: 'house', color: '#8B7355' }
+            11: [ // Tall narrow house
+                { x: 320, y: 160, width: 180, height: 240, type: 'house', color: '#B8860B' }
             ],
-            3: [ // Third tile - one large house
-                { x: 250, y: 180, width: 250, height: 220, type: 'house', color: '#A0522D' }
+            12: [ // Wide short house
+                { x: 200, y: 230, width: 300, height: 170, type: 'house', color: '#CD5C5C' }
             ],
-            4: [ // Rightmost tile - park with trees
-                { x: 200, y: 250, width: 150, height: 150, type: 'tree' },
-                { x: 450, y: 250, width: 150, height: 150, type: 'tree' }
+            13: [ // Three tiny houses
+                { x: 80, y: 260, width: 120, height: 130, type: 'house', color: '#F4A460' },
+                { x: 340, y: 250, width: 130, height: 140, type: 'house', color: '#D2B48C' },
+                { x: 600, y: 255, width: 125, height: 135, type: 'house', color: '#FFDEAD' }
+            ],
+            14: [ // Large mansion
+                { x: 180, y: 170, width: 320, height: 230, type: 'house', color: '#F5F5DC' }
+            ],
+            15: [ // Tree park
+                { x: 120, y: 250, width: 140, height: 140, type: 'tree' },
+                { x: 360, y: 240, width: 150, height: 150, type: 'tree' },
+                { x: 600, y: 255, width: 135, height: 135, type: 'tree' }
+            ],
+            16: [ // Modern house
+                { x: 250, y: 200, width: 240, height: 200, type: 'house', color: '#A9A9A9' }
+            ],
+            17: [ // Two medium houses
+                { x: 130, y: 220, width: 180, height: 180, type: 'house', color: '#8B7355' },
+                { x: 490, y: 210, width: 190, height: 190, type: 'house', color: '#CD853F' }
+            ],
+            18: [ // Small cottage
+                { x: 300, y: 250, width: 160, height: 150, type: 'house', color: '#F0E68C' }
+            ],
+            19: [ // Large dark house
+                { x: 220, y: 180, width: 280, height: 220, type: 'house', color: '#556B2F' }
+            ],
+            20: [ // Tree
+                { x: 350, y: 250, width: 140, height: 140, type: 'tree' }
+            ],
+            21: [ // Two-story house
+                { x: 240, y: 170, width: 260, height: 230, type: 'house', color: '#FAEBD7' }
+            ],
+            22: [ // Two houses
+                { x: 110, y: 230, width: 170, height: 170, type: 'house', color: '#FFE4B5' },
+                { x: 510, y: 240, width: 160, height: 160, type: 'house', color: '#FFDAB9' }
+            ],
+            23: [ // Unique purple-ish house
+                { x: 270, y: 200, width: 240, height: 200, type: 'house', color: '#9B7653' }
+            ],
+            24: [ // Final park with trees
+                { x: 180, y: 250, width: 140, height: 140, type: 'tree' },
+                { x: 420, y: 245, width: 145, height: 145, type: 'tree' }
             ]
         };
         
@@ -151,6 +220,13 @@
             // Main house body - extends down to bottom of door
             ctx.fillStyle = house.color || '#D2691E';
             ctx.fillRect(x, y + 80, width, height - 80);
+            
+            // Add outline for very light or very dark houses
+            if (house.color === '#FFFFFF' || house.color === '#1a1a1a' || house.color === '#2F4F2F') {
+                ctx.strokeStyle = house.color === '#FFFFFF' ? '#999' : '#444';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(x, y + 80, width, height - 80);
+            }
             
             // Roof
             ctx.fillStyle = '#8B4513';
