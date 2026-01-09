@@ -76,10 +76,11 @@
         <button class="control-btn" onclick="movePlayer('up')">⬆ Up</button>
         <button class="control-btn" onclick="movePlayer('down')">⬇ Down</button>
         <button class="control-btn" onclick="movePlayer('right')">➡ Right</button>
+        <button class="control-btn" onclick="toggleTime()" style="background: #FF8C00;">🌓 Toggle Day/Night</button>
     </div>
     
     <div class="instructions">
-        Use arrow keys or buttons to move the person around!
+        Use arrow keys or buttons to move around! Toggle day/night to see the sun and moon.
     </div>
 
     <script>
@@ -90,6 +91,12 @@
         const map = {
             currentTile: 10,
             totalTiles: 25
+        };
+        
+        // Time system
+        const time = {
+            isDay: true,
+            hour: 12 // 0-23 hour format
         };
         
         // Player object
@@ -208,6 +215,93 @@
             ctx.beginPath();
             ctx.arc(x + width/2 + 30, y + 50, 40, 0, Math.PI * 2);
             ctx.fill();
+        }
+        
+        // Draw the sun
+        function drawSun() {
+            const sunX = 650;
+            const sunY = 80;
+            const sunRadius = 40;
+            
+            // Sun glow
+            const gradient = ctx.createRadialGradient(sunX, sunY, sunRadius * 0.5, sunX, sunY, sunRadius * 1.5);
+            gradient.addColorStop(0, 'rgba(255, 255, 100, 0.3)');
+            gradient.addColorStop(1, 'rgba(255, 255, 100, 0)');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, sunRadius * 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Sun body
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Sun rays
+            ctx.strokeStyle = '#FFD700';
+            ctx.lineWidth = 3;
+            for (let i = 0; i < 8; i++) {
+                const angle = (Math.PI * 2 * i) / 8;
+                const x1 = sunX + Math.cos(angle) * (sunRadius + 10);
+                const y1 = sunY + Math.sin(angle) * (sunRadius + 10);
+                const x2 = sunX + Math.cos(angle) * (sunRadius + 25);
+                const y2 = sunY + Math.sin(angle) * (sunRadius + 25);
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            }
+        }
+        
+        // Draw the moon
+        function drawMoon() {
+            const moonX = 650;
+            const moonY = 80;
+            const moonRadius = 35;
+            
+            // Moon glow
+            const gradient = ctx.createRadialGradient(moonX, moonY, moonRadius * 0.5, moonX, moonY, moonRadius * 1.8);
+            gradient.addColorStop(0, 'rgba(200, 200, 255, 0.3)');
+            gradient.addColorStop(1, 'rgba(200, 200, 255, 0)');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonRadius * 1.8, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Moon body
+            ctx.fillStyle = '#F0F0F0';
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonRadius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Moon craters
+            ctx.fillStyle = '#D0D0D0';
+            ctx.beginPath();
+            ctx.arc(moonX - 10, moonY - 8, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(moonX + 12, moonY + 5, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(moonX + 5, moonY - 15, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(moonX - 8, moonY + 12, 7, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Stars
+            ctx.fillStyle = '#FFFFFF';
+            const stars = [
+                {x: 100, y: 50}, {x: 200, y: 80}, {x: 300, y: 40},
+                {x: 450, y: 70}, {x: 550, y: 50}, {x: 150, y: 120},
+                {x: 400, y: 100}, {x: 500, y: 120}, {x: 250, y: 90}
+            ];
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            });
         }
         
         // Draw a house
@@ -333,9 +427,22 @@
         
         // Main draw function
         function draw() {
-            // Draw sky
-            ctx.fillStyle = '#87CEEB';
+            // Draw sky with different colors based on time
+            if (time.isDay) {
+                // Daytime sky - light blue
+                ctx.fillStyle = '#87CEEB';
+            } else {
+                // Nighttime sky - dark blue
+                ctx.fillStyle = '#191970';
+            }
             ctx.fillRect(0, 0, canvas.width, canvas.height * 0.6);
+            
+            // Draw sun or moon
+            if (time.isDay) {
+                drawSun();
+            } else {
+                drawMoon();
+            }
             
             // Draw grass
             ctx.fillStyle = '#90EE90';
@@ -359,12 +466,20 @@
             // Draw player
             drawPlayer();
             
-            // Draw tile indicator
+            // Draw tile indicator and time
             ctx.fillStyle = 'rgba(0,0,0,0.7)';
-            ctx.fillRect(10, 10, 150, 30);
+            ctx.fillRect(10, 10, 200, 50);
             ctx.fillStyle = 'white';
             ctx.font = '16px Arial';
             ctx.fillText(`Tile ${map.currentTile + 1} of ${map.totalTiles}`, 20, 30);
+            ctx.fillText(`Time: ${time.isDay ? 'Day' : 'Night'}`, 20, 50);
+        }
+        
+        // Toggle between day and night
+        function toggleTime() {
+            time.isDay = !time.isDay;
+            time.hour = time.isDay ? 12 : 0;
+            draw();
         }
         
         // Move player function
