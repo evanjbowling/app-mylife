@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Game - House & Person</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #87CEEB 0%, #98D8C8 100%);
+            font-family: Arial, sans-serif;
+        }
+        
+        #gameCanvas {
+            border: 4px solid #333;
+            background: #90EE90;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .control-btn {
+            padding: 15px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+        }
+        
+        .control-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        
+        .control-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .instructions {
+            margin-top: 15px;
+            color: #333;
+            text-align: center;
+            background: rgba(255,255,255,0.8);
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    
+    <div class="controls">
+        <button class="control-btn" onclick="movePlayer('left')">⬅ Left</button>
+        <button class="control-btn" onclick="movePlayer('up')">⬆ Up</button>
+        <button class="control-btn" onclick="movePlayer('down')">⬇ Down</button>
+        <button class="control-btn" onclick="movePlayer('right')">➡ Right</button>
+    </div>
+    
+    <div class="instructions">
+        Use arrow keys or buttons to move the person around!
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Player object
+        const player = {
+            x: 400,
+            y: 450,
+            width: 30,
+            height: 50,
+            speed: 5
+        };
+        
+        // House object
+        const house = {
+            x: 150,
+            y: 200,
+            width: 200,
+            height: 180
+        };
+        
+        // Draw the house
+        function drawHouse() {
+            // Main house body
+            ctx.fillStyle = '#D2691E';
+            ctx.fillRect(house.x, house.y + 80, house.width, house.height - 80);
+            
+            // Roof
+            ctx.fillStyle = '#8B4513';
+            ctx.beginPath();
+            ctx.moveTo(house.x - 20, house.y + 80);
+            ctx.lineTo(house.x + house.width / 2, house.y);
+            ctx.lineTo(house.x + house.width + 20, house.y + 80);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Door
+            ctx.fillStyle = '#654321';
+            ctx.fillRect(house.x + 75, house.y + 180, 50, 80);
+            
+            // Door knob
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(house.x + 110, house.y + 220, 4, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Windows
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(house.x + 30, house.y + 120, 40, 40);
+            ctx.fillRect(house.x + 130, house.y + 120, 40, 40);
+            
+            // Window frames
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(house.x + 30, house.y + 120, 40, 40);
+            ctx.strokeRect(house.x + 130, house.y + 120, 40, 40);
+            
+            // Window crosses
+            ctx.beginPath();
+            ctx.moveTo(house.x + 50, house.y + 120);
+            ctx.lineTo(house.x + 50, house.y + 160);
+            ctx.moveTo(house.x + 30, house.y + 140);
+            ctx.lineTo(house.x + 70, house.y + 140);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(house.x + 150, house.y + 120);
+            ctx.lineTo(house.x + 150, house.y + 160);
+            ctx.moveTo(house.x + 130, house.y + 140);
+            ctx.lineTo(house.x + 170, house.y + 140);
+            ctx.stroke();
+        }
+        
+        // Draw the player (person)
+        function drawPlayer() {
+            // Head
+            ctx.fillStyle = '#FFD4A3';
+            ctx.beginPath();
+            ctx.arc(player.x, player.y - 35, 12, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Body
+            ctx.fillStyle = '#4169E1';
+            ctx.fillRect(player.x - 10, player.y - 20, 20, 25);
+            
+            // Arms
+            ctx.strokeStyle = '#4169E1';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(player.x - 10, player.y - 15);
+            ctx.lineTo(player.x - 18, player.y - 5);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(player.x + 10, player.y - 15);
+            ctx.lineTo(player.x + 18, player.y - 5);
+            ctx.stroke();
+            
+            // Legs
+            ctx.strokeStyle = '#2F4F4F';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(player.x - 5, player.y + 5);
+            ctx.lineTo(player.x - 8, player.y + 20);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(player.x + 5, player.y + 5);
+            ctx.lineTo(player.x + 8, player.y + 20);
+            ctx.stroke();
+        }
+        
+        // Draw ground details
+        function drawGround() {
+            // Grass patches
+            ctx.fillStyle = '#228B22';
+            for (let i = 0; i < 20; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                ctx.fillRect(x, y, 10, 10);
+            }
+        }
+        
+        // Main draw function
+        function draw() {
+            // Clear canvas
+            ctx.fillStyle = '#90EE90';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw game elements
+            drawGround();
+            drawHouse();
+            drawPlayer();
+        }
+        
+        // Move player function
+        function movePlayer(direction) {
+            switch(direction) {
+                case 'left':
+                    player.x = Math.max(15, player.x - player.speed * 3);
+                    break;
+                case 'right':
+                    player.x = Math.min(canvas.width - 15, player.x + player.speed * 3);
+                    break;
+                case 'up':
+                    player.y = Math.max(50, player.y - player.speed * 3);
+                    break;
+                case 'down':
+                    player.y = Math.min(canvas.height - 25, player.y + player.speed * 3);
+                    break;
+            }
+            draw();
+        }
+        
+        // Keyboard controls
+        document.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case 'ArrowLeft':
+                case 'a':
+                case 'A':
+                    movePlayer('left');
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                case 'D':
+                    movePlayer('right');
+                    break;
+                case 'ArrowUp':
+                case 'w':
+                case 'W':
+                    movePlayer('up');
+                    break;
+                case 'ArrowDown':
+                case 's':
+                case 'S':
+                    movePlayer('down');
+                    break;
+            }
+        });
+        
+        // Initial draw
+        draw();
+    </script>
+</body>
+</html>
