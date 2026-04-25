@@ -31,3 +31,7 @@ The entire application lives in `index.html` — a vanilla HTML5 canvas game wit
 **Input:** Arrow keys and WASD via `keydown` listener; on-screen buttons trigger the same `movePlayer()` function. `toggleTime()` switches `isDay` and redraws.
 
 **Canvas:** 800×600px fixed size, no scaling or responsive behavior.
+
+## Commits
+
+Use [Conventional Commits](https://www.conventionalcommits.org/). Format: `type: description` (e.g. `feat: add character selection screen`, `fix: prevent player walking into sky`, `docs: update open questions`). Do not add `Co-Authored-By` trailers.
