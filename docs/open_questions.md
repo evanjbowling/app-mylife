@@ -41,3 +41,16 @@ Should the character selection screen offer only preset characters defined in th
 - Option A: Presets only — simpler, designer-controlled
 - Option B: Free customization — more expressive, more complex UI
 - Option C: Presets as starting points + free adjustment
+
+---
+
+## Resolved
+
+| Decision | Resolution |
+|----------|------------|
+| Config format | ASCII map file + screen definition files + YAML config |
+| Navigation model | Graph of maps with explicit directed transitions; no implicit stack |
+| Hierarchical maps | Any map can link to any other map; same file format at every level |
+| Multi-floor interiors | Supported — staircase tile transitions to a separate floor map |
+| Screen grid dimensions | `screen_cols: 12`, `screen_rows: 8`, `cell_size_pixels: 64` (canvas = 768×512) — all configurable |
+| Canvas size | Derived from grid: `width = screen_cols × cell_size_pixels`, `height = screen_rows × cell_size_pixels` |

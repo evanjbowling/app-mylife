@@ -26,15 +26,27 @@ HHHWHHPH
 
 ### Screen definition files (`screens/*.txt`)
 
-Each screen (tile) has its own plain text file defining the layout of objects within it. Same character-per-slot convention as the world map, but at the object level within a single canvas view. All screen files must share the same fixed character dimensions (defined globally in config).
+Each screen (tile) has its own plain text file defining the layout of objects within it. Same character-per-slot convention as the world map, but at the object level within a single canvas view. All screen files must match the grid dimensions defined in global config.
 
 ### YAML config (`config.yaml`)
 
 Defines:
+- Global engine settings (grid dimensions, canvas size)
 - What each map character means (tile type, default screen file, visual properties)
 - Named tile overrides (custom screens for specific row/col positions)
 - Transition table per map (where doors/passages lead)
 - Character presets and global settings
+
+#### Engine settings
+
+```yaml
+engine:
+  screen_cols: 12
+  screen_rows: 8
+  cell_size_pixels: 64    # canvas = 768 × 512
+```
+
+Canvas dimensions are derived: `width = screen_cols × cell_size_pixels`, `height = screen_rows × cell_size_pixels`. This guarantees clean integer division with no fractional pixels. All three values are configurable; the defaults above are the starting point.
 
 ---
 
