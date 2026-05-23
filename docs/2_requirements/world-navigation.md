@@ -172,11 +172,16 @@ When crossing a separator to a new block:
 
 ---
 
+## Decisions
+
+| # | Question | Decision |
+|---|----------|----------|
+| 1 | Config format | YAML with a build step |
+
 ## Open Questions (to resolve before implementation planning)
 
 | # | Question | Options |
 |---|----------|---------|
-| 1 | Config format | YAML (preferred) — tooling cost to resolve (js-yaml vs build step) |
 | 2 | Road crossing trigger | Crosswalk point only vs anywhere along separator row |
 | 3 | Transition animation duration | ~150ms (snappy) vs ~400ms (cinematic) |
 | 4 | Pre-wipe pan animation | Include vs skip |
